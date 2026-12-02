@@ -16,6 +16,7 @@ namespace MohawkGame2D
         Vampire vampire = new Vampire();
 
         Zombie[] zombies;
+        Vampire[] vampires;
         public void Setup()
         {
             Window.SetSize(800, 600);
@@ -26,9 +27,22 @@ namespace MohawkGame2D
             for (int i = 0; i < zombies.Length; i++)
             {
                 zombies[i] = new Zombie();
+                zombies[i].Setup();
+                
             }
-        }
 
+            vampires = new Vampire[5];
+
+            for (int i = 0; i < vampires.Length; i++)
+            {
+                vampires[i] = new Vampire();
+                vampires[i].Setup();
+
+            }
+
+
+        }
+            
         /// <summary>
         ///     Update runs every frame.
         /// </summary>
@@ -55,8 +69,16 @@ namespace MohawkGame2D
             hero.Update();
 
             
-            zombie.Update();
-            vampire.Update();
+            for (int i = 0; i < zombies.Length; i++)
+            {
+                zombies[i].Update();
+            }
+
+            for (int i = 0; i < vampires.Length; i++)
+            {
+                vampires[i].Update();
+            }
+            
         }
 
 

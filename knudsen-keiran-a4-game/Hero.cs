@@ -39,6 +39,12 @@ namespace MohawkGame2D
             }
 
 
+            if (input.Y > 350 || input.Y < 600);
+            {
+                input.Y = 0;
+            }
+
+
             //positionX = input.X * 150f * Time.DeltaTime;
             //positionY = input.Y * 150f * Time.DeltaTime;
             position += input * 150 * Time.DeltaTime;
