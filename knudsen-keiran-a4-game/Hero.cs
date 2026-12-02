@@ -39,9 +39,19 @@ namespace MohawkGame2D
             }
 
 
-            if (input.Y > 350 || input.Y < 600);
+            if (position.Y < 350)
             {
-                input.Y = 0;
+                position.Y = 350;
+            }
+
+            if (position.Y > 600)
+            {
+                position.Y = 600;
+            }
+
+            if(position.X < 0)
+            {
+                position.X = 0;
             }
 
 
