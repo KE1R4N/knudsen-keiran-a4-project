@@ -8,7 +8,7 @@ namespace MohawkGame2D
     {
         float x;
         float y;
-        float radius = 20;
+        float vampireRadius = 20;
         float speed = 70;
 
         public void Setup()
@@ -22,7 +22,7 @@ namespace MohawkGame2D
             x -= Time.DeltaTime * speed;
 
             Draw.SetFillColor(Color.Red);
-            Draw.Circle(x + 800, y, radius);
+            Draw.Circle(x + 800, y, vampireRadius);
 
 
         }

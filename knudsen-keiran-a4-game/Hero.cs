@@ -9,7 +9,8 @@ namespace MohawkGame2D
     {
         //Vector2 positionX = new Vector2(50);
         //Vector2 positionY = new Vector2(420);
-        Vector2 position = new Vector2(50, 420);
+        public Vector2 position = new Vector2(50, 420);
+        float heroRadius = 20;
         public void Setup()
         {
 
@@ -67,7 +68,7 @@ namespace MohawkGame2D
         {
 
             Draw.SetFillColor(Color.Blue);
-            Draw.Circle(position, 20);
+            Draw.Circle(position, heroRadius);
             //Draw.Rectangle(positionX, positionY, 40, 60);
         }
     }

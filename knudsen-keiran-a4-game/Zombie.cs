@@ -6,9 +6,9 @@ namespace MohawkGame2D
 {
     public class Zombie
     {
-        float x;
-        float y;
-        float radius = 20;
+        public float x;
+        public float y;
+        float zombieRadius = 20;
         float speed = 50;
 
         public void Setup()
@@ -22,9 +22,9 @@ namespace MohawkGame2D
             x -= Time.DeltaTime * speed;
 
             Draw.SetFillColor(Color.Green);
-            Draw.Circle(x + 800, y, radius);
+            Draw.Circle(x + 800, y, zombieRadius);
         }
 
-
+        
     }
 }
