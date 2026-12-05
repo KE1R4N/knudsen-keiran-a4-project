@@ -55,6 +55,12 @@ namespace MohawkGame2D
                 position.X = 0;
             }
 
+            //win but layering is wrong
+            if(position.X >= 800)
+            {
+                Draw.SetFillColor("#b6f59f");
+                Draw.Rectangle(0, 0, Window.Width, Window.Height);
+            }
 
             //positionX = input.X * 150f * Time.DeltaTime;
             //positionY = input.Y * 150f * Time.DeltaTime;

@@ -1,4 +1,5 @@
 ﻿// Include the namespaces (code libraries) you need below.
+using Raylib_cs;
 using System;
 using System.Numerics;
 
@@ -22,6 +23,8 @@ namespace MohawkGame2D
         float vampireRadius = 20;
 
         bool isCollidingZH = false;
+        bool isCollidingVH = false;
+        bool gameOver = false;
         public void Setup()
         {
             Window.SetSize(800, 600);
@@ -33,7 +36,7 @@ namespace MohawkGame2D
             {
                 zombies[i] = new Zombie();
                 zombies[i].Setup();
-                
+
             }
 
             vampires = new Vampire[5];
@@ -45,10 +48,17 @@ namespace MohawkGame2D
 
             }
 
+            if (gameOver == true)
+            {
+
+                Draw.SetFillColor("#5e131a");
+                Draw.Rectangle(0, 0, Window.Width, Window.Height);
+
+            }
 
         }
-            
-       
+
+
         public void Update()
         {
             Window.ClearBackground("#1f304a");
@@ -69,10 +79,10 @@ namespace MohawkGame2D
             Draw.SetFillColor("#ebeffa");
             Draw.Circle(650, 50, 70);
 
-            
+
             hero.Update();
 
-            
+
             for (int i = 0; i < zombies.Length; i++)
             {
                 zombies[i].Update();
@@ -88,36 +98,67 @@ namespace MohawkGame2D
             for (int i = 0; i < zombies.Length; i++)
             {
                 float distance = Vector2.Distance(hero.position, new Vector2(zombies[i].x, zombies[i].y));
-                
+
                 float sumOfRadii = zombieRadius + heroRadius;
-                if(distance < sumOfRadii)
+                if (distance < sumOfRadii)
                 {
                     isCollidingZH = true;
+                    gameOver = true;
                 }
                 else
                 {
                     isCollidingZH = false;
                 }
-                
+
+            }
+            for (int i = 0; i < vampires.Length; i++)
+            {
+                float distance = Vector2.Distance(hero.position, new Vector2(vampires[i].x, vampires[i].y));
+
+                float sumOfRadii = vampireRadius + heroRadius;
+                if (distance < sumOfRadii)
+                {
+                    isCollidingVH = true;
+                    gameOver = true;
+                }
+                else
+                {
+                    isCollidingVH = false;
+                }
+
             }
 
+            
 
-            if (isCollidingZH == true)
-                //game over
+
+
+            //if (isCollidingZH == true)
+            //{
+            //    Draw.SetFillColor("#5e131a");
+            //    Draw.Rectangle(0, 0, Window.Width, Window.Height);
+
+            //}
+
+
         }
 
-        //collision if new function
-        //public void DetectCollisionZH(Zombie[] zombies , Hero hero)
+        //void GameOver()
         //{
-        //    for (int i = 0; i < zombies.Length; i++)
+        //    if (isCollidingZH == true)
         //    {
-        //        float distance = Vector2.Distance(hero.position, zombies[i].position);
-        //        float sumOfRadii = zombieRadius + heroRadius;
+        //        gameOver = true;
+        //        Draw.SetFillColor("#5e131a");
+        //        Draw.Rectangle(0, 0, Window.Width, Window.Height);
 
-               
+        //    }
+        //    if(isCollidingVH == true)
+        //    {
+        //        gameOver = true;
+        //        Draw.SetFillColor("#5e131a");
+        //        Draw.Rectangle(0,0, Window.Width, Window.Height);
+
         //    }
         //}
 
     }
-
 }

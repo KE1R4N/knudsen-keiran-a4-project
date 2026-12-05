@@ -6,8 +6,8 @@ namespace MohawkGame2D
 {
     public class Vampire
     {
-        float x;
-        float y;
+        public float x;
+        public float y;
         float vampireRadius = 20;
         float speed = 70;
 
