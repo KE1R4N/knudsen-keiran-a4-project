@@ -48,6 +48,11 @@ namespace MohawkGame2D
 
             }
 
+
+        }
+     
+        public void Lose()
+        {
             if (gameOver == true)
             {
 
@@ -55,9 +60,8 @@ namespace MohawkGame2D
                 Draw.Rectangle(0, 0, Window.Width, Window.Height);
 
             }
-
         }
-
+        
 
         public void Update()
         {
@@ -128,6 +132,7 @@ namespace MohawkGame2D
 
             }
 
+            hero.Win();
             
 
 
