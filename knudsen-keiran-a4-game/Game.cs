@@ -58,6 +58,8 @@ namespace MohawkGame2D
 
                 Draw.SetFillColor("#5e131a");
                 Draw.Rectangle(0, 0, Window.Width, Window.Height);
+                //text doesn't work
+                //Graphics.DrawString("Game Over!", 400, 300, 40);
 
             }
         }
@@ -131,6 +133,10 @@ namespace MohawkGame2D
                 }
 
             }
+
+            Lose();
+            // ^this worked, added Dec 7th 10:30pm to show loss screen permanently, but there is an issue with the collision.
+            // it detects too early when the enemies aren't even touching the player.
 
             hero.Win();
             
